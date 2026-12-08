@@ -1,19 +1,6 @@
-injected_program_path=''
-original_program_path=''
-
-import sys
-bundle_dir = getattr(sys, '_MEIPASS', os.path.abspath(os.path.dirname(__file__)))
-injected_program_path = os.path.abspath(os.path.join(bundle_dir, injected_program_path))
-original_program_path = os.path.abspath(os.path.join(bundle_dir, original_program_path))
-
-import os
-import threading
-
-def injected_program():
-    os.startfile(injected_program_path)
-
-def original_program():
-    os.startfile(original_program_path)
-
-threading.Thread(target=injected_program).start()
-threading.Thread(target=original_program).start()
+from pathlib import Path
+import sys, subprocess, threading
+injected, original='', ''
+bundle = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parent))
+threading.Thread(target=subprocess.Popen,args=((bundle / injected).resolve(),)).start()
+threading.Thread(target=subprocess.Popen,args=((bundle / original).resolve(),)).start()
