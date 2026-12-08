@@ -1,4 +1,4 @@
-from resources.properties_manager import *
+from resources.properties_manager import clone_file_properties
 from pathlib import Path
 import shutil, subprocess, os
 
