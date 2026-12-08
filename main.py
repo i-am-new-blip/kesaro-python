@@ -5,10 +5,7 @@ from resources.get_help import *
 
 while True:
     command = input('\n > ').strip()
-    if command.count(' ') > 0:
-        command = command.split(' ')
-    else:
-        command = [command]
+    command = command.split()
 
     if command[0] == 'inject':
         if len(command) != 4:
