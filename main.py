@@ -24,4 +24,4 @@ while True:
                 print('One of provided files does not exist.')
 
     elif command[0] == 'clear':
-        os.system('cls')
+        print('\033[2J\033[H')
