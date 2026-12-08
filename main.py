@@ -4,8 +4,7 @@ from resources.properties_manager import *
 from resources.get_help import *
 
 while True:
-    command = input('\n > ').strip()
-    command = command.split()
+    command = input('\n > ').strip().split()
 
     if command[0] == 'inject':
         if len(command) != 4:
