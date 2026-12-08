@@ -1,7 +1,16 @@
 from resources.injector import *
-from resources.file_manager import *
 from resources.properties_manager import *
 from resources.get_help import *
+
+from tkinter import Tk, filedialog
+def get_manual_path(message, extension):
+    root = Tk()
+    root.withdraw()
+    root.attributes('-topmost', True)
+    open_dir = filedialog.askopenfilename(filetypes=[(message, extension)])
+    root.destroy()
+    return open_dir
+
 
 while True:
     command = input('\n > ').strip().split()
