@@ -56,4 +56,4 @@ All properties were also cloned.
 ✅ Cloning target file's properties  
 ❌ Properties editor for fast and intuitive editing of properties  
 ❌ Preset maker for injecting Python source code directly to target file  
-❌ software compatibility with Linux OS
+❌ software compatibility with linux
