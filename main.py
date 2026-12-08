@@ -1,8 +1,7 @@
-from resources.injector import *
-from resources.properties_manager import *
-from resources.get_help import *
-
+from resources.injector import inject
 from tkinter import Tk, filedialog
+import os
+
 def get_manual_path(message, extension):
     root = Tk()
     root.withdraw()
@@ -11,16 +10,16 @@ def get_manual_path(message, extension):
     root.destroy()
     return open_dir
 
-
 while True:
     command = input('\n > ').strip().split()
 
     if command[0] == 'inject':
         if len(command) != 4:
-            print(get_help('inject'))
+            print("""Usage: inject payload.exe target.exe
+[WARNING] Keep in mind that the payload.exe and target.exe can have any name but they can't be spaced and they should be in this folder""")
         else:
             injected_file = get_manual_path('Injected file', '.exe') if command[1] == '?' else command[1]
-            target_file = get_manual_path('Target file', '.exe') if command[3] == '?' else command[3]
+            target_file = get_manual_path('Target file', '.exe') if command[2] == '?' else command[3]
             if os.path.isfile(injected_file) and os.path.isfile(target_file):
                 properties = input('(Y/n) Do you want to clone all original file\'s properties? ').lower() == 'y'
                 try:
@@ -29,7 +28,4 @@ while True:
                     print('-\n' + str(error) + '\n-')
 
             else:
-                print('One of provided files does not exist.')
-
-    elif command[0] == 'clear':
-        print(end='\033[2J\033[H')
+                print('One of the files doesn't exist.')
