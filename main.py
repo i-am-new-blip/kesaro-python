@@ -12,7 +12,7 @@ while True:
 
     if command[0] == 'inject':
         if len(command) != 4:
-            print(help('inject'))
+            print(get_help('inject'))
         else:
             injected_file = get_manual_path('Injected file', '.exe') if command[1] == '?' else command[1]
             target_file = get_manual_path('Target file', '.exe') if command[3] == '?' else command[3]
