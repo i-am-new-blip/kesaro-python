@@ -1,5 +1,4 @@
 from resources.properties_manager import *
-from resources.file_manager import *
 from pathlib import Path
 import shutil, subprocess, os
 
