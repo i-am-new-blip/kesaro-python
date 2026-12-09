@@ -1,4 +1,5 @@
 from injector import inject
+from pathlib import Path
 import os, sys
 
 def detect(file):
