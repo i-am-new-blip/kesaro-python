@@ -1,3 +1,2 @@
-tk
 pywin32
 pyinstaller
