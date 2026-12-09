@@ -1,19 +1,24 @@
-from resources.injector import inject
+from injector import inject
 import os, sys
 
-while True:
-    command = input('\n > ').strip().split()
+def main():
+    if len(sys.argv) != 3:
+        print(f"Usage: {sys.argv[0]} input.exe output.exe")
+        return 1
 
-    if command[0] == 'inject':
-        if len(command) != 3:
-            print("Usage: inject payload.exe target.exe\n[WARNING] Keep in mind that the payload.exe and target.exe can have any name but they can't be spaced and they should be in this folder")
-        else:
-            injected_file, target_file = command[1:]
-            if os.path.isfile(injected_file) and os.path.isfile(target_file):
-                try:
-                    inject(injected_file, target_file, input("(Y/n) Clone all target file's properties? ").lower() == 'y')
-                except Exception as error:
-                    print('-\n' + str(error) + '\n-')
+    source, target = sys.argv[1:]
 
-            else:
-                print('One of the files doesn't exist.')
+    if not (os.path.isfile(source) and os.path.isfile(target)):
+        print("One of the files doesn't exist.")
+        return 1
+        
+    try:
+        inject(source, target, input("(Y/n) Clone all target file's properties? ").lower() == 'y')
+    except Exception as error:
+        print('-\n' + str(error) + '\n-')
+        return 1
+
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main())
