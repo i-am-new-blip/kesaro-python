@@ -23,7 +23,7 @@ def get_file_properties(source):
 
     return properties
 
-def generate_version_file(file_version, company_name, product_name, product_version, original_file_name, file_description, legal_copyright, legal_trademarks):
+def generate_version_file(file_version, company_name, product_name, product_version, original_file_name, file_description, legal_copyright, legal_trademarks, dir):
     if file_version != None:
         file_version = ', '.join(file_version.split('.')) if file_version.count('.') > 0 else file_version
 
@@ -55,10 +55,10 @@ def generate_version_file(file_version, company_name, product_name, product_vers
                             "  ]\n",
                             ")"]
 
-    with open('temporary_files/version.txt', 'w', encoding='utf-8') as version_file:
+    with open(os.path.join(dir,'version.txt'), 'w', encoding='utf-8') as version_file:
         version_file.write(''.join(version_file_content))
 
-def clone_file_properties(source):
+def clone_file_properties(source, dir):
     source_properties = get_file_properties(source)
 
     file_version = source_properties['FileVersion']
