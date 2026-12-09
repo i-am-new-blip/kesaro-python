@@ -55,8 +55,7 @@ def generate_version_file(file_version, company_name, product_name, product_vers
                             "  ]\n",
                             ")"]
 
-    with open(os.path.join(dir,'version.txt'), 'w', encoding='utf-8') as version_file:
-        version_file.write(''.join(version_file_content))
+    (dir / 'version.txt').write_text(''.join(version_file_content), encoding='utf-8')
 
 def clone_file_properties(source, dir):
     source_properties = get_file_properties(source)
