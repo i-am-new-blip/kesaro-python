@@ -1,7 +1,7 @@
 import win32api
 import os
 
-def get_file_properties(source):
+def get_file_props(source):
     property_names = ('Comments', 'ProductName', 'CompanyName', 'LegalCopyright', 'OriginalFilename', 'ProductVersion', 'FileDescription', 'LegalTrademarks', 'FileVersion')
     properties = {'FileVersion': '', 'StringFileInfo': {'CompanyName': '', 'ProductName': '', 'ProductVersion': '', 'OriginalFilename': '', 'FileDescription': '', 'LegalCopyright': '', 'LegalTrademarks': ''}}
 
