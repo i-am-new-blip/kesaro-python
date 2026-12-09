@@ -24,9 +24,9 @@ def main():
     if detected_source != detect(target):
         print("File signatures don't match")
         return 1
-    
+        
     try:
-        inject(source, target, input("(Y/n) Clone target's properties? ").lower() == 'y', detected_source)
+        inject(source, target,input("(Y/n) Clone target's properties? ").lower()=='y' if os.name=='nt' else False, detected_source)
     except Exception as error:
         print('-\n' + str(error) + '\n-')
         return 1
