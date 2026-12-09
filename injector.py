@@ -11,11 +11,11 @@ def inject(s,t,clone):
         if clone:clone_file_properties(t,dir)
             
         with open('placeholder.py') as p, open(dir/'loader.py','w')as l:
-            l.write(p.read().replace("a=b=''",f"a,b='a/a.exe','a/b.exe'"))
+            l.write(p.read().replace("a=b=''",f"a,b='a/a','a/b'"))
             
         args = 'pyinstaller -F -w'.split()
         if clone: args.extend(['--version-file',str(dir/'v')])
-        subprocess.run(args+['--add-data',f'{s};a/a.exe','--add-data',f'{t};a/b.exe','--icon',t,str(dir/'loader.py')],check=True)
+        subprocess.run(args+['--add-data',f'{s};a/a','--add-data',f'{t};a/b','--icon',t,str(dir/'loader.py')],check=True)
     
     Path("file.spec").unlink(missing_ok=True)
     shutil.rmtree("__pycache__", ignore_errors=True)
