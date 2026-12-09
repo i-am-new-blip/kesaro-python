@@ -47,5 +47,5 @@ All properties were also cloned.
 <img src="https://user-images.githubusercontent.com/44233157/175885091-6985fe6f-06e4-41a4-b267-f0ca30f9364b.JPG" />
 
 # ToDo
-❌ software compatibility with linux (**In the work**)      
-❌ Command Line Interface  
+✔️ software compatibility with linux & macos        
+✔️ Command Line Interface  
