@@ -1,6 +1,6 @@
 # Kesaro-python
 
-A complete software for injecting your payload to any Windows executable.
+A complete software for injecting a executable to any other executable.
 
 # Disclaimer
 
@@ -8,7 +8,7 @@ A complete software for injecting your payload to any Windows executable.
 
 # Installation
 
-For now, this is Windows only software. You can install it with:
+For now, this is windows & linux only software. You can install it with:
 ```
 git clone https://github.com/mategol/kesaro-python
 pip install -r requirements.txt
@@ -17,9 +17,7 @@ python main.py
 
 # Commands
 
-`inject SOURCE > TARGET` - inject your payload (SOURCE) into any executable (TARGET)<br />
-> You can use question mark (?) instead of path to make the software prompt you to manually choose desired files.<br />
-> For example: inject ? > github.exe  will ask you only for payload file and use specified target file.
+`inject SOURCE TARGET` - inject your payload (SOURCE) into any executable (TARGET)<br />
 
 <br />
 more coming soon...
