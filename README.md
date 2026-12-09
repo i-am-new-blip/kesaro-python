@@ -1,26 +1,24 @@
 # Kesaro-python
 
-A complete software for injecting a executable to any other executable.
+A script for injecting a executable to any other executable.
 
 # Disclaimer
 
-> Information and code provided on this repository are for educational purposes only. The creator is no way responsible for any direct or indirect damage caused due to the misusage of the information. Everything you do, you are doing at your own risk and responsibility.
+> Information and code provided on this repository are for educational purposes only. **THIS PROJECT WAS ONLY MADE FOR MAKING A EXECUTABLE RUN THREADLY WITH ANOTHER EXECUTABLE.**
+> **THIS WAS NOT MADE FOR MALWARE**
 
 # Installation
 
 For now, this is windows & linux only software. You can install it with:
 ```
-git clone https://github.com/mategol/kesaro-python
+git clone https://github.com/i-am-new-blip/kesaro-python
 pip install -r requirements.txt
 python main.py
 ```
 
-# Commands
+# Command
 
-`inject SOURCE TARGET` - inject your payload (SOURCE) into any executable (TARGET)<br />
-
-<br />
-more coming soon...
+`file SOURCE TARGET` - inject your executable (SOURCE) into any other executable (TARGET)<br />
 
 # Example
 
