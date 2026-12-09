@@ -15,7 +15,7 @@ def inject(file_to_inject, target_file, clone_properties):
         shutil.copy2(file_to_inject, 'cached_files/inject.exe')
         shutil.copy2(target_file, 'cached_files/target.exe')
 
-        with open('resources/file_loaders/placeholder.py') as placeholder, open('temporary_files/file_loader.py', 'w') as loader:
+        with open('resources/placeholder.py') as placeholder, open('temporary_files/file_loader.py', 'w') as loader:
             loader.write(placeholder.read().replace("a=b=''","a,b='cached_files/inject.exe','cached_files/target.exe'"))
 
         args = ['pyinstaller', '-F', '-w']
