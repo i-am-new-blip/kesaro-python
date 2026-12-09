@@ -49,9 +49,6 @@ All properties were also cloned.
 <img src="https://user-images.githubusercontent.com/44233157/175885091-6985fe6f-06e4-41a4-b267-f0ca30f9364b.JPG" />
 
 # ToDo
-✅ Injecting payload to any executable  
-✅ Command Line Interface  
-✅ Cloning target file's properties  
-❌ Properties editor for fast and intuitive editing of properties  
+❌ software compatibility with linux (**In the work**)
+❌ Command Line Interface  
 ❌ Preset maker for injecting Python source code directly to target file  
-❌ software compatibility with linux
