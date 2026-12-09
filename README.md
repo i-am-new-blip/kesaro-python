@@ -49,4 +49,3 @@ All properties were also cloned.
 # ToDo
 ❌ software compatibility with linux (**In the work**)      
 ❌ Command Line Interface  
-❌ Preset maker for injecting Python source code directly to target file  
