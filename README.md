@@ -1,24 +1,26 @@
 # Kesaro-python
 
-A script for injecting a executable to any other executable.
+A script for injecting an executable to other executable.
 
 # Disclaimer
 
 > Information and code provided on this repository are for educational purposes only. **THIS PROJECT WAS ONLY MADE FOR MAKING A EXECUTABLE RUN THREADLY WITH ANOTHER EXECUTABLE.**
 > **THIS WAS NOT MADE FOR MALWARE**
 
+> Executables that're gonna be joined need to be from the same os it is ran (macho with macho only on macos, elf with elf only on linux & PE with PE only on windows)
+
 # Installation
 
-For now, this is windows & linux only software. You can install it with:
+For now, this is windows, linux & macos (untested) only software. You can install it with:
 ```
 git clone https://github.com/i-am-new-blip/kesaro-python
 pip install -r requirements.txt
-python main.py
 ```
 
 # Command
 
-`file SOURCE TARGET` - inject your executable (SOURCE) into any other executable (TARGET)<br />
+`python3 main.py SOURCE TARGET` - inject your executable (SOURCE) into any other executable (TARGET)<br />
+> executables must be from same platform it is being run, macos only injects macho into macho (is that the correct name?), etc
 
 # Example
 
@@ -34,7 +36,7 @@ It can be any executable working for Windows.
 
 ### Injecting payload
 
-Now, showtime. Execute command `inject main.exe > virtualbox.exe` and software will automatically compile files together.
+Now, showtime. Execute command `python3 main.py main.exe virtualbox.exe` and software will automatically join files together.
 
 ### Output file
 
@@ -47,5 +49,7 @@ All properties were also cloned.
 <img src="https://user-images.githubusercontent.com/44233157/175885091-6985fe6f-06e4-41a4-b267-f0ca30f9364b.JPG" />
 
 # ToDo
-✔️ software compatibility with linux & macos        
-✔️ Command Line Interface  
+- [x] Command Line Interface
+- [ ] Improve documentation
+- [ ] Test Linux compatibility
+- [ ] Test macOS compatibility
