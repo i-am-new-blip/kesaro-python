@@ -10,18 +10,18 @@ def inject(s,t,clone):
         
         if clone:clone_file_properties(t,dir)
             
-        with open('resources/placeholder.py') as p, open(dir/'l.py','w')as l:
+        with open('placeholder.py') as p, open(dir/'loader.py','w')as l:
             l.write(p.read().replace("a=b=''",f"a,b='a/a.exe','a/b.exe'"))
             
         args = 'pyinstaller -F -w'.split()
         if clone: args.extend(['--version-file',str(dir/'v')])
-        subprocess.run(args+['--add-data',f'{s};a/a.exe','--add-data',f'{t};a/b.exe','--icon',t,str(dir/'l.py')],check=True)
+        subprocess.run(args+['--add-data',f'{s};a/a.exe','--add-data',f'{t};a/b.exe','--icon',t,str(dir/'loader.py')],check=True)
     
     Path("file.spec").unlink(missing_ok=True)
     shutil.rmtree("__pycache__", ignore_errors=True)
     shutil.rmtree("build", ignore_errors=True)
     
-    shutil.move(Path('dist')/'file_loader.exe',Path(t).stem + '_output.exe')
+    shutil.move(Path('dist')/'loader.exe',Path(t).stem + '_output.exe')
     shutil.rmtree('dist', ignore_errors=True)
     
     print('\x1b[2J\x1b[HBuilding finished.')
