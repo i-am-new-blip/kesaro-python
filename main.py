@@ -3,14 +3,12 @@ import os, sys
 
 def detect(file):
     magic = Path(file).read_bytes()[:4]
-
-    if magic[:2] == b'MZ': return 'PE'
-    if magic == b'\x7fELF': return 'ELF'
+    if magic[:2] == b'MZ': return 1
+    if magic == b'\x7fELF': return 2
     if magic in (b'\xfe\xed\xfa\xce', b'\xce\xfa\xed\xfe',
                  b'\xfe\xed\xfa\xcf', b'\xcf\xfa\xed\xfe',
                  b'\xca\xfe\xba\xbe', b'\xca\xfe\xba\xbf'):
-        return 'Mach-O'
-
+        return 3
 def main():
     if len(sys.argv) != 3:
         print(f"Usage: {sys.argv[0]} [source program] [target program]")
