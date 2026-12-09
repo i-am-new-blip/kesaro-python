@@ -27,7 +27,7 @@ def main():
         return 1
         
     try:
-        inject(source, target,input("(Y/n) Clone target's properties? ").lower()=='y' if os.name=='nt' else False, detected_source)
+        inject(source, target,input("(Y/n) Clone target's properties? ").lower()=='y' if os.name=='nt' else False)
     except Exception as error:
         print('-\n' + str(error) + '\n-')
         return 1
