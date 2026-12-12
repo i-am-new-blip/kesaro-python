@@ -20,36 +20,46 @@ pip install -r requirements.txt
 # Command
 
 `python3 main.py SOURCE TARGET` - inject your executable (SOURCE) into any other executable (TARGET)<br />
-> executables must be from same platform it is being run, macos only injects macho into macho (is that the correct name?), etc
+> executables must be from same platform it is being run, macos only injects macho into macho, etc
 
 # Example
 
-### I prepared simple program printing elements from "for" loop for demonstration
-It can be whatever payload you want to use. It's best to use executable that is running in background.
+### I used Linux's builtin pwd (/usr/bin/pwd)
+It can be whatever payload you want to use.
 
-<img src="https://user-images.githubusercontent.com/44233157/175880994-af80b20a-bae4-4098-8fed-95e79ff958b7.gif" />
+```
+❯ pwd
+/home/davi/python/kesaro-python
+```
 
-### For my target file, I will use VirtualBox Installer. Sorry Oracle... just for demonstration.
-It can be any executable working for Windows.
+### For my target file, I will use uname (/usr/bin/uname).
+It can be any executable (as long is same format as payload)
 
-<img src="https://user-images.githubusercontent.com/44233157/175882173-adf18d54-2422-4009-b823-7e45662ba62f.gif" />
+```
+❯ uname -a
+Linux fedora 7.2.11-300.fc45.x86_64 #1 SMP PREEMPT_DYNAMIC Thu Oct 15 17:29:26 UTC 2026 x86_64 GNU/Linux
+```
 
 ### Injecting payload
 
-Now, showtime. Execute command `python3 main.py main.exe virtualbox.exe` and software will automatically join files together.
+Now, showtime. Execute command `python main.py /usr/bin/pwd /usr/bin/uname` and software will automatically join files together.
 
 ### Output file
 
-I renamed output file to VBox-Setup.exe. Remember, if Windows will throw you errors on file execution, just rename it. Look, both files are executed together (packed in VBox-Setup.exe).
+I renamed output file to `mishigan`. Look, both files are executed together (packed in `mishigan`).
 
-<img src="https://user-images.githubusercontent.com/44233157/175884323-39a8f440-596c-4e99-887c-65b4716efc0d.gif" />
+```
+❯ ./mishigan 
+/home/davi/python/kesaro-python  
+Linux
+```
 
-All properties were also cloned.
+All properties are cloned on windows as on here VV
 
 <img src="https://user-images.githubusercontent.com/44233157/175885091-6985fe6f-06e4-41a4-b267-f0ca30f9364b.JPG" />
 
 # ToDo
 - [x] Command Line Interface
-- [ ] Improve documentation
-- [ ] Test Linux compatibility
+- [x] Test Linux compatibility
+- [x] Improve documentation
 - [ ] Test macOS compatibility
