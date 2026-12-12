@@ -14,6 +14,7 @@ A script for injecting an executable to other executable.
 For now, this is windows, linux & macos (untested) only software. You can install it with:
 ```
 git clone https://github.com/i-am-new-blip/kesaro-python
+cd kesaro-python
 pip install -r requirements.txt
 ```
 
